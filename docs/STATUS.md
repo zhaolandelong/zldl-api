@@ -2,19 +2,19 @@
 
 ## 1. 项目状态
 - 初始化状态：INITIALIZED
-- 当前阶段：PHASE-001（飞书简报与排版已完成，等待下一批接口）
-- 当前工作模式：A2，用户授权实施 TASK-005 紧凑飞书排版及日期末行。
-- 最近更新时间：2026-12-11（Asia/Shanghai）
+- 当前阶段：PHASE-001（飞书简报、排版与静默参数已完成，等待下一批接口）
+- 当前工作模式：A2，用户授权实施 TASK-006 简报命令静默模式。
+- 最近更新时间：2026-12-12（Asia/Shanghai）
 
 ## 2. 当前工作焦点
-TASK-001 至 TASK-005 已完成，用户已确认两版飞书排版。TASK-005 最终版无标题、两项期权分行、日期与星期在空行后的末行；stdout Markdown 不变。README 增加服务器定时触发示例。等待用户提供下一个待迁移接口。
+TASK-001 至 TASK-006 已完成，用户已确认两版飞书排版。TASK-005 最终版无标题、两项期权分行、日期与星期在空行后的末行；stdout Markdown 不变。TASK-006 增加 `--quiet` / `-q`，定时触发只发送不打印正文；README cron 示例已改用 `npm run briefing -- --quiet`。等待用户提供下一个待迁移接口。
 
 ## 3. 工作现场
-- 代码：`src/app.ts`、`src/server.ts`、`src/routes/health.ts`、`src/briefing/**`、`src/cli/briefing.ts`。
-- 测试：`test/**`（34 项）与 `test-support/fixtures.ts`。
+- 代码：`src/app.ts`、`src/server.ts`、`src/routes/health.ts`、`src/briefing/**`、`src/cli/briefing.ts`、`src/cli/args.ts`。
+- 测试：`test/**`（37 项）与 `test-support/fixtures.ts`。
 - 配置：`package.json`、`package-lock.json`、`tsconfig.json`、`.gitignore`。
 - 文档：新增 `docs/specs/briefing.md`、`docs/decisions/ADR-002-toolchain-and-briefing-runtime.md`；README 增补服务器定时触发示例（工作日北京时间 21:00，目录 `/root/projects/zldl-api`）。
-- 飞书发送：`src/briefing/feishu.ts`，CLI 在 `npm run briefing` 生成后发送。
+- 飞书发送：`src/briefing/feishu.ts`，CLI 在 `npm run briefing` 生成后发送；`--quiet` 只抑制 stdout。
 - 未做：生产调度、部署、鉴权、旧任务停用。
 
 ## 4. 阻塞与等待事项
@@ -28,8 +28,8 @@ TASK-001 至 TASK-005 已完成，用户已确认两版飞书排版。TASK-005 �
 
 ## 6. 最近验证
 - `npm run typecheck` 通过。
-- `npm run check` 通过（34 项测试）；离线 CLI 模拟确认 stdout 保持 Markdown、Webhook 收到紧凑文本、部分失败退出码规则不变。
-- 2026-12-11 23:22 原版 `npm run briefing` 真实发送成功；本次未真实发送新版。
+- `npm run check` 通过（37 项测试）；离线 CLI 模拟确认默认模式 stdout 为 Markdown、`--quiet` 时 stdout 为空且仍发送、未知参数不请求上游并以 `1` 退出。
+- 2026-12-11 23:22 原版 `npm run briefing` 真实发送成功；后续紧凑排版与静默参数未做真实发送。
 - `curl /health` 返回 200；错误 `PORT` 退出码 1。
 - 未做：真实部署、长期稳定性、限流与并发验证。
 

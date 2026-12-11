@@ -1,10 +1,20 @@
 import { buildBriefing } from '../briefing/index.ts';
 import { renderBriefing, renderFeishuBriefing } from '../briefing/render.ts';
 import { sendFeishuMessage } from '../briefing/feishu.ts';
+import { parseBriefingArgs } from './args.ts';
+
+let quiet = false;
+
+try {
+  ({ quiet } = parseBriefingArgs(process.argv.slice(2)));
+} catch (error) {
+  process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n用法：npm run briefing [-- --quiet]\n`);
+  process.exit(1);
+}
 
 try {
   const briefing = await buildBriefing();
-  process.stdout.write(renderBriefing(briefing));
+  if (!quiet) process.stdout.write(renderBriefing(briefing));
   const message = renderFeishuBriefing(briefing);
 
   try {

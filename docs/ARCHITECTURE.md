@@ -19,6 +19,7 @@ src/
   server.ts              API 进程入口（PORT/HOST、优雅退出）
   routes/health.ts       GET /health
   cli/briefing.ts        简报命令入口与退出码
+  cli/args.ts            命令行参数解析（--quiet）
   briefing/
     index.ts             buildBriefing 编排
     types.ts             领域类型

@@ -43,8 +43,10 @@ curl http://127.0.0.1:3000/health
 生成简报，在标准输出打印两张 Markdown 表，并将相同数据以紧凑纯文本发送到飞书（日期与星期在末行）：
 ```bash
 npm run briefing
+npm run briefing -- --quiet   # 定时任务用：只发送，不打印简报正文
 ```
 
+- `--quiet` / `-q` 只关闭 stdout 的简报正文；错误提示仍写 stderr，退出码规则不变。npm 需要 `--` 才能把参数传给脚本。
 - 数据源全部成功且发送成功时退出码 `0`；任一数据源失败时仍发送部分简报，但退出码 `1`；配置缺失或发送失败也退出码 `1`。
 - 不投 RabbitMQ、不注册进程内定时器。生产调度尚未启用，可由外部定时任务触发，示例见下节。
 - 契约与样例见[简报规格](docs/specs/briefing.md)。
@@ -64,12 +66,13 @@ command -v npm
 
 ```cron
 CRON_TZ=Asia/Shanghai
-0 21 * * 1-5 cd /root/projects/zldl-api && /usr/bin/npm run briefing >> /var/log/zldl-briefing.log 2>&1
+0 21 * * 1-5 cd /root/projects/zldl-api && /usr/bin/npm run --silent briefing -- --quiet >> /var/log/zldl-briefing.log 2>&1
 ```
 
 - `cd` 必须保留，命令依赖项目根目录的 `.env` 和相对路径。
 - `CRON_TZ` 需要 cronie 或较新的 Debian/Ubuntu cron；若日志时间不对，先用 `date` 核对服务器时区，再按本地时间换算。
 - 退出码 `1`（任一数据源失败）不会阻止已生成的简报发送，但 cron 可能因此发送失败邮件；排查时看日志。
+- 示例带 `--quiet` 和 npm 的 `--silent`：脚本正文与 npm 生命周期横幅都不写日志，只保留脚本的错误输出；需要人工核对内容时去掉参数手动运行一次。
 - 临时把 `21` 改成两分钟后的时间可先验证一次，确认群消息与日志后再改回。
 
 ## 常用开发命令
