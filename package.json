@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node src/server.ts",
     "dev": "node --watch src/server.ts",
-    "briefing": "node src/cli/briefing.ts",
+    "briefing": "node --env-file-if-exists=.env src/cli/briefing.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --test",
     "check": "npm run typecheck && npm test"
