@@ -10,7 +10,7 @@
 - 首期没有数据库、缓存、消息队列或 API 进程内的定时器。决策见 [ADR-002](decisions/ADR-002-toolchain-and-briefing-runtime.md)。
 
 ## 3. 系统整体架构
-IMPLEMENTED：Fastify 运行 API（当前仅健康检查）；独立的单次命令调用简报编排：读取固定数据源 → 规范化 → 筛选 → 渲染 Markdown → 输出 stdout 并发送到飞书自定义机器人 → 退出。简报模块不依赖 Fastify。
+IMPLEMENTED：Fastify 运行 API（当前仅健康检查）；独立的单次简报命令读取、规范化并筛选固定数据源。同一份简报数据分别渲染为 stdout 的 Markdown 表格和飞书自定义机器人的紧凑纯文本，然后退出。简报模块不依赖 Fastify。
 
 ## 4. 项目目录结构
 ```

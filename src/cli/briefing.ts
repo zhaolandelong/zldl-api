@@ -1,11 +1,11 @@
 import { buildBriefing } from '../briefing/index.ts';
-import { renderBriefing } from '../briefing/render.ts';
+import { renderBriefing, renderFeishuBriefing } from '../briefing/render.ts';
 import { sendFeishuMessage } from '../briefing/feishu.ts';
 
 try {
   const briefing = await buildBriefing();
-  const message = renderBriefing(briefing);
-  process.stdout.write(message);
+  process.stdout.write(renderBriefing(briefing));
+  const message = renderFeishuBriefing(briefing);
 
   try {
     await sendFeishuMessage(message);

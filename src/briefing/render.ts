@@ -58,3 +58,42 @@ export function renderBriefing(briefing: Briefing): string {
 
   return `${lines.join('\n')}\n`;
 }
+
+function singleLine(value: string): string {
+  return value.replace(/[\r\n\u2028\u2029]+/g, ' ');
+}
+
+export function renderFeishuBriefing(briefing: Briefing): string {
+  const optionLabels: Record<string, string> = {
+    '300ETF': '300ETF期权',
+    '300指数': '300指数期货',
+  };
+  const options = briefing.options.length > 0
+    ? briefing.options.map((option) =>
+      `${optionLabels[option.label] ?? `${singleLine(option.label)}期权`} ${option.remainderDays}天 ${formatMonthDay(option.expireDate)}`,
+    )
+    : ['期权无可用数据'];
+  const lines = [...options];
+
+  if (briefing.events.length > 0) {
+    lines.push(`打新（${briefing.events.length}条）`);
+    for (const event of briefing.events) {
+      const phase = event.phase === 'apply' ? '申购' : '上市';
+      lines.push(
+        `${formatMonthDay(event.date)} ${phase}｜${KIND_LABELS[event.kind]} ${singleLine(event.code)} ${singleLine(event.name)}`,
+      );
+    }
+  } else {
+    const hasStagingFailure = briefing.failures.some(({ source }) => Object.values(KIND_LABELS).includes(source));
+    lines.push(`打新：${hasStagingFailure ? '暂无可用打新信息' : '今日及以后无打新信息'}`);
+  }
+
+  if (briefing.failures.length > 0) {
+    const failures = briefing.failures.map(({ source, message }) => `${singleLine(source)}：${singleLine(message)}`);
+    lines.push(`数据缺失：${failures.join('｜')}`);
+  }
+
+  lines.push('');
+  lines.push(`${formatTitleDate(briefing.today)} ${weekdayLabel(briefing.today)}`);
+  return lines.join('\n');
+}

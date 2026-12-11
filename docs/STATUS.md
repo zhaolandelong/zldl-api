@@ -2,20 +2,20 @@
 
 ## 1. 项目状态
 - 初始化状态：INITIALIZED
-- 当前阶段：PHASE-001（简报飞书发送已实现，等待验证与下一批接口）
-- 当前工作模式：A2/A3 实施；用户 2026-12-11「开始干活」授权 PHASE-001 计划内任务
+- 当前阶段：PHASE-001（飞书简报与排版已完成，等待下一批接口）
+- 当前工作模式：A2，用户授权实施 TASK-005 紧凑飞书排版及日期末行。
 - 最近更新时间：2026-12-11（Asia/Shanghai）
 
 ## 2. 当前工作焦点
-TASK-001 至 TASK-003 已完成；TASK-004 已实现飞书发送，2026-12-11 23:22 以项目 `.env` 真实发送成功（退出码 0）。等待用户确认群内收到，并提供下一个待迁移接口。
+TASK-001 至 TASK-005 已完成，用户已确认两版飞书排版。TASK-005 最终版无标题、两项期权分行、日期与星期在空行后的末行；stdout Markdown 不变。README 增加服务器定时触发示例。等待用户提供下一个待迁移接口。
 
 ## 3. 工作现场
 - 代码：`src/app.ts`、`src/server.ts`、`src/routes/health.ts`、`src/briefing/**`、`src/cli/briefing.ts`。
-- 测试：`test/**`（28 项）与 `test-support/fixtures.ts`。
+- 测试：`test/**`（34 项）与 `test-support/fixtures.ts`。
 - 配置：`package.json`、`package-lock.json`、`tsconfig.json`、`.gitignore`。
-- 文档：新增 `docs/specs/briefing.md`、`docs/decisions/ADR-002-toolchain-and-briefing-runtime.md`。
+- 文档：新增 `docs/specs/briefing.md`、`docs/decisions/ADR-002-toolchain-and-briefing-runtime.md`；README 增补服务器定时触发示例（工作日北京时间 21:00，目录 `/root/projects/zldl-api`）。
 - 飞书发送：`src/briefing/feishu.ts`，CLI 在 `npm run briefing` 生成后发送。
-- 未做：生产调度、部署、鉴权、旧任务停用；群内排版待用户确认。
+- 未做：生产调度、部署、鉴权、旧任务停用。
 
 ## 4. 阻塞与等待事项
 - 无阻塞。简报的文案、空表、退出码与期权回退取舍已按默认实现并记录，待用户确认；确认后可小范围调整。
@@ -28,15 +28,14 @@ TASK-001 至 TASK-003 已完成；TASK-004 已实现飞书发送，2026-12-11 23
 
 ## 6. 最近验证
 - `npm run typecheck` 通过。
-- `npm test` 32 项通过（含模拟飞书发送，不发送真实消息）。
-- 2026-12-11 23:22 `npm run briefing`：完整简报生成并真实发送，退出码 `0`；未观察到 stderr。
+- `npm run check` 通过（34 项测试）；离线 CLI 模拟确认 stdout 保持 Markdown、Webhook 收到紧凑文本、部分失败退出码规则不变。
+- 2026-12-11 23:22 原版 `npm run briefing` 真实发送成功；本次未真实发送新版。
 - `curl /health` 返回 200；错误 `PORT` 退出码 1。
 - 未做：真实部署、长期稳定性、限流与并发验证。
 
 ## 7. 下一步
-1. 用户确认群内已收到简报并检查排版；如需调整文案或发送形式再修改。
-2. 用户提供下一个旧接口及其调用示例，逐个设计契约并迁移。
-3. 生产调度、部署及访问边界另行确认后再规划。
+1. 用户提供下一个旧接口及其调用示例，逐个设计契约并迁移。
+2. 生产调度、部署及访问边界另行确认后再规划；README 定时示例中的 21:00 与现有 08:00/22:00 目标待用户确认。
 
 ## 8. 恢复引用
 [需求](PRODUCT.md)、[任务](TASKS.md)、[架构](ARCHITECTURE.md)、[简报规格](specs/briefing.md)、[ADR-001](decisions/ADR-001-runtime-and-briefing.md)、[ADR-002](decisions/ADR-002-toolchain-and-briefing-runtime.md)、[旧云函数清单](LEGACY_FUNCTIONS.md)。
