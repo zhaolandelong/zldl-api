@@ -52,7 +52,7 @@ PHASE-001 包含最小 API 骨架和独立的简报生成任务，不包含真�
 |---|---|---|
 | Q-002 | DEFERRED | 用户提供其他旧接口和调用示例，开发方在对应迁移前确认兼容范围。 |
 | Q-003 | DEFERRED | 用户确认部署平台、访问边界和发送方案；开发方在对应集成或上线前明确调度、鉴权和失败处理。 |
-| Q-005 | OPEN | 开发方在 TASK-002 核对真实上游格式、样例、期权月切换及上游失败行为；需要产品取舍时由用户确认。 |
+| Q-005 | RESOLVED | 上游格式、样例与期权月切换已在 [TASK-002](TASKS.md#task-002核对简报契约及样例) 核对，规则见[简报规格](specs/briefing.md)；文案与边界取舍 A-001 至 A-005 待用户确认。 |
 
 ## 11. 相关规格与决策索引
-[ADR-001](decisions/ADR-001-runtime-and-briefing.md)、[架构](ARCHITECTURE.md)、[旧云函数清单](LEGACY_FUNCTIONS.md)。详细简报规格待 TASK-002 补充。
+[ADR-001](decisions/ADR-001-runtime-and-briefing.md)、[ADR-002](decisions/ADR-002-toolchain-and-briefing-runtime.md)、[架构](ARCHITECTURE.md)、[旧云函数清单](LEGACY_FUNCTIONS.md)、[简报规格](specs/briefing.md)。
