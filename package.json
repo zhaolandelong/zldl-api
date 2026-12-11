@@ -1,0 +1,25 @@
+{
+  "name": "zldl-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "股票数据与打新信息 API 服务及后台任务",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "node --watch src/server.ts",
+    "briefing": "node src/cli/briefing.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "fastify": "^5.12.9"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.0.2"
+  }
+}
